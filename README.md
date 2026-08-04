@@ -1,21 +1,60 @@
-# React + TypeScript + Vite + shadcn/ui
+# Book Manager — Frontend
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+Aplikasi manajemen buku (CRUD) dengan autentikasi pengguna. Frontend React + Vite + shadcn/ui.
 
-## Adding components
+## Prasyarat
 
-To add components to your app, run the following command:
+- Node.js 20+
+- pnpm
+- Backend Laravel berjalan di `http://localhost:8000`
+
+## Instalasi & Menjalankan
 
 ```bash
-npx shadcn@latest add button
+# Install dependensi
+pnpm install
+
+# Copy environment
+cp .env.example .env  # atau gunakan .env yang sudah ada
+
+# Jalankan dev server
+pnpm dev
 ```
 
-This will place the ui components in the `src/components` directory.
+Aplikasi akan berjalan di `http://localhost:5173`.
 
-## Using components
+## Environment
 
-To use the components in your app, import them as follows:
+| Variable            | Default                     | Deskripsi            |
+| ------------------- | --------------------------- | -------------------- |
+| `VITE_API_BASE_URL` | `http://localhost:8000/api` | Base URL API backend |
 
-```tsx
-import { Button } from "@/components/ui/button"
+## Command
+
+| Perintah         | Fungsi                                   |
+| ---------------- | ---------------------------------------- |
+| `pnpm dev`       | Vite dev server                          |
+| `pnpm build`     | Build produksi (`tsc -b` + `vite build`) |
+| `pnpm test`      | Jalankan unit test (Vitest)              |
+| `pnpm typecheck` | Cek tipe TypeScript                      |
+| `pnpm lint`      | ESLint                                   |
+| `pnpm format`    | Prettier                                 |
+
+## Stack
+
+- React 19 + Vite 8 + TypeScript ~6
+- shadcn/ui v4 (base-rhea) + Tailwind CSS v4
+- react-router v7 + axios
+- Dark/light mode (tekan `d` untuk toggle)
+
+## Struktur Proyek
+
+```
+src/
+├── api/            # Axios client + endpoint functions
+├── contexts/       # AuthProvider + useAuth hook
+├── components/     # UI components (shadcn) + auth + books + layout
+├── pages/          # Halaman: login, register, books
+├── types/          # TypeScript type definitions
+└── lib/            # Utility (cn helper)
 ```
